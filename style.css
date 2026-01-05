@@ -1,0 +1,136 @@
+:root {
+    --bg: #fce4ec;
+    --env-tab: #f8bbd0;
+    --env-body: #f06292;
+    --heart: #d81b60;
+}
+
+body {
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Georgia', serif;
+    overflow: hidden; /* Evita que aparezcan barras de scroll raras en el navegador */
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 30px;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    /* Bajamos el sobre un poco más para que la carta tenga espacio arriba */
+    margin-top: 100px; 
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--env-tab);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Frente del sobre */
+.envelope::before {
+    content: "";
+    position: absolute;
+    z-index: 10;
+    border-top: 100px solid transparent;
+    border-left: 150px solid var(--env-body);
+    border-right: 150px solid var(--env-body);
+    border-bottom: 100px solid var(--env-body);
+    bottom: 0;
+    border-radius: 0 0 10px 10px;
+    pointer-events: none;
+}
+
+/* Tapa */
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid var(--env-tab);
+    transform-origin: top;
+    z-index: 11;
+    transition: transform 0.4s ease;
+}
+
+.flap-open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* La Hoja de Papel */
+.letter {
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    width: 280px;
+    height: 180px;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: all 0.6s ease-in-out;
+    z-index: 5;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* POSICIÓN FINAL: Centrada y visible */
+.letter-open .letter {
+    /* En lugar de subir demasiado, la subimos poco y la hacemos crecer */
+    transform: translateY(-80px); 
+    z-index: 20; 
+    height: 350px; 
+    width: 320px;
+    left: -10px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+.letter-content {
+    height: 100%;
+    overflow-y: auto; /* IMPORTANTE: Para que ella pueda leer todo bajando */
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+    padding-right: 8px;
+    text-align: left;
+}
+
+/* Scrollbar bonito */
+.letter-content::-webkit-scrollbar { width: 4px; }
+.letter-content::-webkit-scrollbar-thumb { background: var(--env-body); border-radius: 10px; }
+
+.btns {
+    display: flex;
+    gap: 15px;
+    z-index: 30; /* Botones siempre accesibles */
+}
+
+button {
+    padding: 10px 20px;
+    background-color: var(--heart);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover { transform: scale(1.05); background-color: #c2185b; }
